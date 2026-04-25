@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Price Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://kit.fontawesome.com/4c8b2a9c1d.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">📈 Stock Market Dashboard</h1>
+
+        <form method="POST" class="search-box">
+            <input type="text" name="stock" placeholder="Enter Stock Symbol (AAPL, TSLA...)" required>
+            <button type="submit">
+            <i class="fas fa-search"></i> Search
+        </button>
+        </form>
+
+        {% if plot_url %}
+
+        <div class="card">
+
+            <h2>{{ stock }} Stock Price (Last 1 Year)</h2>
+
+            <img src="data:image/png;base64,{{ plot_url }}" class="chart">
+
+        </div>
+
+        <div class="card">
+
+            <h2>Recent Data</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Open</th>
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>Close</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in table_data %}
+
+                    <tr>
+                        <td>{{ row.Date }}</td>
+                        <td>{{ "%.2f"|format(row.Open) }}</td>
+                        <td>{{ "%.2f"|format(row.High) }}</td>
+                        <td>{{ "%.2f"|format(row.Low) }}</td>
+                        <td>{{ "%.2f"|format(row.Close) }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
